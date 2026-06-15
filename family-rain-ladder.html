@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Family Rain Ladder · South Australia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c141d;
+    --ink-2:#101b27;
+    --panel:#16212e;
+    --panel-2:#1b2735;
+    --line:#2a3a4c;
+    --line-soft:#223040;
+    --text:#e9eff5;
+    --muted:#8ea0b2;
+    --muted-2:#62748a;
+    --rim:rgba(255,255,255,.06);
+    --glass:rgba(255,255,255,.04);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(120% 80% at 50% -10%, #1d2c3d 0%, rgba(29,44,61,0) 55%),
+      linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 100%);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:"IBM Plex Sans", system-ui, sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* faint drifting rain layer */
+  .rain{
+    position:fixed; inset:-20% -20% -20% -20%; z-index:0; pointer-events:none;
+    background-image:repeating-linear-gradient(76deg,
+      rgba(170,200,225,.05) 0px, rgba(170,200,225,.05) 1px,
+      transparent 1px, transparent 9px);
+    background-size:auto;
+    opacity:.5;
+    animation:rainfall 1.4s linear infinite;
+  }
+  @keyframes rainfall{ from{background-position:0 0;} to{background-position:-40px 180px;} }
+
+  .wrap{position:relative; z-index:1; max-width:1140px; margin:0 auto; padding:34px 20px 60px;}
+
+  /* ---------- masthead ---------- */
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.32em;
+    text-transform:uppercase; color:var(--muted-2);
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--line); display:inline-block;}
+  h1{
+    font-family:"Oswald",sans-serif; font-weight:700; text-transform:uppercase;
+    font-size:clamp(40px,8vw,82px); line-height:.92; letter-spacing:.005em;
+    margin:14px 0 0;
+  }
+  h1 .drip{color:#4cc3d6;}
+  .sub{
+    margin-top:14px; display:flex; align-items:center; gap:16px 22px; flex-wrap:wrap;
+    color:var(--muted); font-size:14px;
+  }
+  .sub .status{display:inline-flex; align-items:center; gap:9px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:#3ad29f;box-shadow:0 0 0 4px rgba(58,210,159,.16);}
+  .dot.warn{background:#f5a623;box-shadow:0 0 0 4px rgba(245,166,35,.16);}
+  .refresh{
+    margin-left:auto; font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:.06em;
+    text-transform:uppercase; font-size:14px; color:var(--text);
+    background:var(--glass); border:1px solid var(--line); border-radius:10px;
+    padding:10px 18px; cursor:pointer; display:inline-flex; align-items:center; gap:9px;
+    transition:border-color .15s, background .15s, transform .05s;
+  }
+  .refresh:hover{border-color:#3a5570; background:rgba(255,255,255,.07);}
+  .refresh:active{transform:translateY(1px);}
+  .refresh svg{width:15px;height:15px;}
+  .refresh[disabled]{opacity:.5; cursor:default;}
+
+  /* ---------- champion banner ---------- */
+  .champ{
+    margin-top:30px; border:1px solid var(--line); border-radius:16px;
+    background:linear-gradient(100deg, var(--panel) 0%, var(--panel-2) 100%);
+    padding:18px 22px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+    position:relative; overflow:hidden;
+  }
+  .champ::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--team,#4cc3d6);
+  }
+  .champ .cup{font-size:30px; line-height:1; filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));}
+  .champ .ctext{display:flex; flex-direction:column; gap:3px;}
+  .champ .clabel{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted-2);}
+  .champ .cname{font-family:"Oswald",sans-serif; font-weight:600; font-size:24px; text-transform:uppercase; letter-spacing:.01em;}
+  .champ .cname b{color:var(--team,#4cc3d6); font-weight:700;}
+  .champ .cmm{margin-left:auto; text-align:right; font-family:"Oswald",sans-serif;}
+  .champ .cmm .n{font-size:38px; font-weight:700; line-height:1;}
+  .champ .cmm .u{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted);}
+
+  /* ---------- section heads ---------- */
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin:46px 0 20px;}
+  .sec-head h2{
+    font-family:"Oswald",sans-serif; font-weight:600; text-transform:uppercase;
+    letter-spacing:.05em; font-size:22px; margin:0;
+  }
+  .sec-head .hint{font-size:13px; color:var(--muted-2); font-family:"IBM Plex Mono",monospace; letter-spacing:.02em;}
+
+  /* ---------- gauges hero ---------- */
+  .gaugefield{
+    border:1px solid var(--line); border-radius:18px; background:rgba(13,21,30,.55);
+    padding:26px 24px 22px; display:flex; gap:8px; position:relative;
+  }
+  .axis{
+    position:relative; width:42px; flex:0 0 auto; height:var(--gh,290px);
+    margin-top:8px;
+  }
+  .axis .tick{position:absolute; right:0; transform:translateY(50%); width:100%;}
+  .axis .tlab{
+    font-family:"IBM Plex Mono",monospace; font-size:10px; color:var(--muted-2);
+    text-align:right; padding-right:8px; line-height:1;
+  }
+  .gauges{
+    position:relative; flex:1 1 auto; display:flex; justify-content:space-around; gap:12px;
+    padding-top:8px;
+  }
+  .gridlines{position:absolute; left:0; right:0; top:8px; height:var(--gh,290px); pointer-events:none;}
+  .gridlines .gl{position:absolute; left:0; right:0; height:1px; background:var(--line-soft);}
+  .gridlines .gl.zero{background:var(--line); height:2px;}
+
+  .gauge{display:flex; flex-direction:column; align-items:center; gap:0; z-index:1; min-width:0; flex:1 1 0;}
+  .gauge .crest{
+    width:38px; height:38px; border-radius:9px; display:grid; place-items:center;
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:15px; color:#08121a;
+    background:var(--team); margin-bottom:8px; letter-spacing:.02em;
+    box-shadow:0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .cyl-area{position:relative; height:var(--gh,290px); display:flex; align-items:flex-end;}
+  .cyl{
+    position:relative; width:clamp(40px,7vw,66px); height:100%;
+    border:1px solid var(--rim); border-top:none;
+    border-radius:5px 5px 13px 13px;
+    background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.03), inset 2px 0 6px rgba(0,0,0,.25);
+    overflow:hidden;
+  }
+  .cyl .water{
+    position:absolute; left:0; right:0; bottom:0; height:0;
+    background:linear-gradient(180deg, color-mix(in srgb, var(--water) 92%, white) 0%, var(--team) 100%);
+    box-shadow:0 0 22px -2px var(--water), inset 0 2px 0 rgba(255,255,255,.45);
+    transition:height 1.5s cubic-bezier(.22,1,.36,1);
+  }
+  .cyl .water::before{ /* meniscus shimmer */
+    content:""; position:absolute; left:0; right:0; top:-2px; height:4px;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+    opacity:.7;
+  }
+  .gauge.leader .cyl{ box-shadow:inset 0 0 0 1px var(--water), 0 0 0 1px var(--team), 0 8px 26px -6px var(--water); }
+  .gauge .read{
+    margin-top:12px; font-family:"Oswald",sans-serif; font-weight:700; font-size:clamp(20px,3.4vw,28px);
+    line-height:1; color:var(--text);
+  }
+  .gauge .read .mm{font-family:"IBM Plex Mono",monospace; font-size:10px; font-weight:500; color:var(--muted); letter-spacing:.16em;}
+  .gauge .club{
+    margin-top:7px; text-align:center; font-family:"Oswald",sans-serif; font-weight:600;
+    text-transform:uppercase; font-size:14px; letter-spacing:.02em; color:var(--text);
+  }
+  .gauge .place{text-align:center; font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.12em; color:var(--muted-2); text-transform:uppercase; margin-top:2px;}
+  .gauge .pos{
+    margin-top:8px; font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted-2);
+  }
+  .gauge.leader .pos{color:var(--team); font-weight:500;}
+
+  /* ---------- honours strip ---------- */
+  .honours{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;}
+  .hon{
+    flex:1 1 180px; border:1px solid var(--line-soft); border-radius:12px; background:var(--panel);
+    padding:13px 15px; display:flex; align-items:center; gap:12px;
+  }
+  .hon .ic{width:30px;height:30px;flex:0 0 auto; display:grid; place-items:center; color:var(--muted);}
+  .hon .ic svg{width:22px;height:22px;}
+  .hon .hl{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted-2);}
+  .hon .hv{font-family:"Oswald",sans-serif; font-weight:600; font-size:16px; text-transform:uppercase; line-height:1.1; margin-top:3px;}
+  .hon .hv .swatch{display:inline-block; width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:baseline;}
+  .hon .hn{margin-left:auto; font-family:"Oswald",sans-serif; font-weight:700; font-size:18px; color:var(--text); white-space:nowrap;}
+
+  /* ---------- team cards ---------- */
+  .cards{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  .card{
+    border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    background:linear-gradient(180deg, var(--panel) 0%, var(--ink-2) 140%);
+    position:relative;
+  }
+  .card .bar{height:5px; background:var(--team);}
+  .card .top{display:flex; align-items:center; gap:13px; padding:17px 18px 6px;}
+  .card .top .crest{
+    width:44px;height:44px;border-radius:10px;display:grid;place-items:center;
+    font-family:"Oswald",sans-serif;font-weight:700;font-size:17px;color:#08121a;
+    background:var(--team); box-shadow:0 3px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .card .name{font-family:"Oswald",sans-serif; font-weight:600; text-transform:uppercase; font-size:20px; letter-spacing:.01em; line-height:1;}
+  .card .suburb{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; margin-top:5px;}
+  .card .now{
+    margin-left:auto; display:flex; align-items:center; gap:11px; color:var(--muted); text-align:right;
+  }
+  .card .now .wsvg{width:30px;height:30px;color:var(--text);}
+  .card .now .t{font-family:"Oswald",sans-serif; font-weight:600; font-size:30px; line-height:1; color:var(--text);}
+  .card .now .t small{font-size:14px; color:var(--muted); vertical-align:top;}
+  .card .cond{padding:2px 18px 0; font-size:13px; color:var(--muted);}
+  .card .raining{color:#5fc8e0; font-weight:500;}
+  .stats{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line-soft); margin:15px 0 0; border-top:1px solid var(--line-soft);}
+  .stat{background:var(--panel); padding:12px 18px;}
+  .stat .k{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-2);}
+  .stat .v{font-family:"Oswald",sans-serif; font-weight:600; font-size:21px; margin-top:4px; line-height:1;}
+  .stat .v .u{font-size:11px; color:var(--muted); font-family:"IBM Plex Mono",monospace; letter-spacing:.1em; margin-left:3px;}
+  .stat.wide{grid-column:1 / -1;}
+  .stat .pill{display:inline-block; margin-left:8px; font-family:"IBM Plex Mono",monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:#08121a; background:var(--team); padding:3px 7px; border-radius:5px; vertical-align:middle; font-weight:500;}
+
+  /* ---------- loading / error ---------- */
+  .note{
+    margin-top:30px; border:1px dashed var(--line); border-radius:14px; padding:26px;
+    text-align:center; color:var(--muted);
+  }
+  .note h3{font-family:"Oswald",sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--text); margin:0 0 6px; font-size:18px;}
+  .skeleton{animation:pulse 1.3s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.5;}50%{opacity:.9;}}
+
+  footer{margin-top:46px; padding-top:20px; border-top:1px solid var(--line-soft); color:var(--muted-2); font-size:12px; line-height:1.7;}
+  footer a{color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line);}
+  footer a:hover{color:var(--text);}
+
+  .livebanner{
+    margin-top:24px; border:1px solid #5a4a1e; border-radius:12px;
+    background:linear-gradient(100deg, rgba(245,166,35,.12), rgba(245,166,35,.04));
+    padding:13px 16px; display:flex; align-items:flex-start; gap:12px; font-size:13.5px; color:#f3d9a6;
+  }
+  .livebanner.hidden{display:none;}
+  .livebanner svg{width:18px;height:18px;flex:0 0 auto;margin-top:1px;color:#f5a623;}
+  .livebanner b{color:#ffe6b3;}
+  .livebanner code{font-family:"IBM Plex Mono",monospace; font-size:12px; background:rgba(0,0,0,.25); padding:1px 6px; border-radius:5px; color:#ffe6b3;}
+
+  :focus-visible{outline:2px solid #5fc8e0; outline-offset:3px; border-radius:4px;}
+
+  @media (max-width:680px){
+    .cards{grid-template-columns:1fr;}
+    .champ .cmm{margin-left:0; text-align:left; width:100%; display:flex; align-items:baseline; gap:10px;}
+    .card .now .t{font-size:26px;}
+    .gaugefield{padding:22px 12px 18px;}
+    .axis{width:30px;}
+    .refresh{margin-left:0;}
+    .sub{gap:12px 16px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .rain{display:none;}
+    .cyl .water{transition:none;}
+    .skeleton{animation:none;}
+  }
+</style>
+</head>
+<body>
+<div class="rain" aria-hidden="true"></div>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">South Australia · Rain Gauge League · 2026</div>
+    <h1>The Family<br>Rain <span class="drip">Ladder</span></h1>
+    <div class="sub">
+      <span class="status"><span class="dot" id="statusDot"></span><span id="statusText">Reading the gauges…</span></span>
+      <span id="updated"></span>
+      <button class="refresh" id="refreshBtn" aria-label="Refresh the gauges">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        Refresh
+      </button>
+    </div>
+  </header>
+
+  <div id="livebanner" class="livebanner hidden">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+    <span><b>Showing sample readings.</b> This preview can’t reach the live weather server. Open this file in your browser — or host it (GitHub Pages works) — and it goes live automatically. Tap <code>Refresh</code> to retry.</span>
+  </div>
+  <div id="champ"></div>
+
+  <div class="sec-head">
+    <h2>The Gauges</h2>
+    <span class="hint">rain caught over the last 7 days · millimetres</span>
+  </div>
+  <div id="field" class="gaugefield">
+    <div class="note skeleton" style="width:100%;border:none;">Filling the gauges with the latest readings…</div>
+  </div>
+  <div id="honours" class="honours"></div>
+
+  <div class="sec-head">
+    <h2>The Clubs</h2>
+    <span class="hint">live conditions, right now at each home</span>
+  </div>
+  <div id="cards" class="cards"></div>
+
+  <footer>
+    Readings are modelled observations from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, snapped to the nearest grid point for each suburb — close to the backyard gauge, but not a substitute for it. The 7‑day catch totals rain over the past week ending today; live conditions update each time you refresh. Times shown in Adelaide (ACST/ACDT).
+  </footer>
+</main>
+
+<script>
+const LOCATIONS = [
+  { surname:"Gellard",       suburb:"Trott Park",  crest:"G",   lat:-35.076, lon:138.554, team:"#e11d48", water:"#fb7185" },
+  { surname:"Gellard",       suburb:"Emu Bay",     crest:"G",   lat:-35.597, lon:137.512, team:"#14b8a6", water:"#5eead4" },
+  { surname:"Foster",        suburb:"Crafers",     crest:"F",   lat:-35.003, lon:138.704, team:"#22c55e", water:"#86efac" },
+  { surname:"Gellard & Ward",suburb:"Seaton",      crest:"G·W", lat:-34.892, lon:138.508, team:"#f59e0b", water:"#fcd34d" },
+];
+
+// Sample winter readings — shown instantly so the board never looks broken,
+// and used as a fallback wherever the live weather server can't be reached.
+const SAMPLE_RAW = {
+  "Trott Park":{total7:14.2,today:2.1,temp:13,feels:11,humidity:78,precipNow:0.3,gust:41,wind:22,tmax:15,tmin:9, rainHours:11,code:61},
+  "Emu Bay":   {total7:26.8,today:4.6,temp:14,feels:12,humidity:82,precipNow:0.8,gust:48,wind:29,tmax:16,tmin:11,rainHours:17,code:80},
+  "Crafers":   {total7:31.5,today:5.2,temp:11,feels:8, humidity:86,precipNow:1.1,gust:39,wind:19,tmax:12,tmin:6, rainHours:21,code:63},
+  "Seaton":    {total7:11.4,today:1.2,temp:14,feels:12,humidity:74,precipNow:0,  gust:44,wind:24,tmax:16,tmin:10,rainHours:8, code:3 },
+};
+function sampleData(){
+  return LOCATIONS.map(loc=>{
+    const s = SAMPLE_RAW[loc.suburb];
+    const [label,kind] = WMO[s.code] || ["Cloudy","cloud"];
+    return {...loc, ...s, label, kind};
+  });
+}
+
+const GH = 290; // gauge pixel height
+
+const WMO = {
+  0:["Clear","sun"],1:["Mostly clear","sun"],2:["Partly cloudy","partcloud"],3:["Overcast","cloud"],
+  45:["Fog","fog"],48:["Rime fog","fog"],
+  51:["Light drizzle","showers"],53:["Drizzle","showers"],55:["Heavy drizzle","showers"],
+  56:["Freezing drizzle","showers"],57:["Freezing drizzle","showers"],
+  61:["Light rain","rain"],63:["Rain","rain"],65:["Heavy rain","rain"],
+  66:["Freezing rain","rain"],67:["Freezing rain","rain"],
+  71:["Light snow","snow"],73:["Snow","snow"],75:["Heavy snow","snow"],77:["Snow grains","snow"],
+  80:["Light showers","showers"],81:["Showers","showers"],82:["Heavy showers","showers"],
+  85:["Snow showers","snow"],86:["Snow showers","snow"],
+  95:["Thunderstorm","storm"],96:["Storm w/ hail","storm"],99:["Storm w/ hail","storm"],
+};
+
+const ICONS = {
+  sun:'<path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M18.4 5.6l1.4-1.4M4.2 19.8l1.4-1.4"/><circle cx="12" cy="12" r="4.2"/>',
+  partcloud:'<circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.5M1.5 8H3M3.5 3.5l1 1M12.5 3.5l-1 1"/><path d="M17.5 19H8a4 4 0 0 1 .4-7.98A5 5 0 0 1 18 12.2a3.4 3.4 0 0 1-.5 6.8Z"/>',
+  cloud:'<path d="M17.5 19H7a4.5 4.5 0 0 1 .5-8.98A6 6 0 0 1 19 11.2a3.9 3.9 0 0 1-1.5 7.8Z"/>',
+  fog:'<path d="M5 9h14M3 13h18M5 17h14M7 21h10"/>',
+  showers:'<path d="M17 13H7a4.5 4.5 0 0 1 .5-8.98A6 6 0 0 1 19 5.2 3.9 3.9 0 0 1 17.5 13"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3" stroke-linecap="round"/>',
+  rain:'<path d="M17 11H7a4.5 4.5 0 0 1 .5-8.98A6 6 0 0 1 19 3.2 3.9 3.9 0 0 1 17.5 11"/><path d="M7 15l-1.5 5M11 15l-1.5 5M15 15l-1.5 5M19 15l-1.5 5" stroke-linecap="round"/>',
+  storm:'<path d="M17 11H7a4.5 4.5 0 0 1 .5-8.98A6 6 0 0 1 19 3.2 3.9 3.9 0 0 1 17.5 11"/><path d="M12 13l-3 5h3l-1 4 4-6h-3l2-3z" fill="currentColor" stroke="none"/>',
+  snow:'<path d="M17 11H7a4.5 4.5 0 0 1 .5-8.98A6 6 0 0 1 19 3.2 3.9 3.9 0 0 1 17.5 11"/><path d="M8 16v4M16 16v4M6.3 17l3.4 2M17.7 17l-3.4 2M6.3 19l3.4-2M17.7 19l-3.4-2" stroke-linecap="round"/>',
+};
+function icon(kind,cls){ return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">'+(ICONS[kind]||ICONS.cloud)+'</svg>'; }
+
+const ORD = ["1st","2nd","3rd","4th","5th"];
+const fmt1 = n => (Math.round(n*10)/10).toFixed(1);
+
+function niceScale(max){
+  if(max<=0.001) return {max:10, step:2};
+  const raw = max/5;
+  const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+  const norm = raw/pow;
+  let step = norm<1.5?1:norm<3?2:norm<7?5:10;
+  step *= pow;
+  return { max: Math.max(step, Math.ceil(max/step)*step), step };
+}
+
+async function fetchOne(loc){
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}`
+    + `&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m`
+    + `&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,precipitation_hours`
+    + `&timezone=Australia/Adelaide&past_days=7&forecast_days=1`;
+  const r = await fetch(url);
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  const d = await r.json();
+  const daily = d.daily.precipitation_sum || [];
+  const last7 = daily.slice(-7).map(v => v==null?0:v);
+  const total7 = last7.reduce((a,b)=>a+b,0);
+  const cur = d.current;
+  const code = cur.weather_code;
+  const [label, kind] = WMO[code] || ["Cloudy","cloud"];
+  return {
+    ...loc,
+    total7,
+    today: (daily[daily.length-1] ?? 0),
+    temp: cur.temperature_2m,
+    feels: cur.apparent_temperature,
+    humidity: cur.relative_humidity_2m,
+    precipNow: cur.precipitation,
+    gust: cur.wind_gusts_10m,
+    wind: cur.wind_speed_10m,
+    tmax: d.daily.temperature_2m_max?.slice(-1)[0],
+    tmin: d.daily.temperature_2m_min?.slice(-1)[0],
+    rainHours: (d.daily.precipitation_hours||[]).slice(-7).reduce((a,b)=>a+(b||0),0),
+    label, kind,
+  };
+}
+
+function render(data){
+  // rank by 7-day catch (desc)
+  const ranked = [...data].sort((a,b)=> b.total7 - a.total7);
+  ranked.forEach((d,i)=> d.rank = i+1);
+  const max = Math.max(...data.map(d=>d.total7), 0);
+  const scale = niceScale(max);
+
+  // ----- champion banner -----
+  const champ = ranked[0];
+  const dry = max < 0.05;
+  document.getElementById('champ').innerHTML = `
+    <div class="champ" style="--team:${champ.team}">
+      <span class="cup">${dry?'🏜️':'🏆'}</span>
+      <div class="ctext">
+        <span class="clabel">${dry?'Driest week on record (well, this week)':'Holds the gauge cup'}</span>
+        <span class="cname"><b>${champ.surname}</b> · ${champ.suburb}</span>
+      </div>
+      <div class="cmm">
+        <span class="n">${fmt1(champ.total7)}</span> <span class="u">mm / 7 days</span>
+      </div>
+    </div>`;
+
+  // ----- gauges -----
+  // axis ticks
+  let ticks = '';
+  for(let v=0; v<=scale.max+0.001; v+=scale.step){
+    const y = (v/scale.max)*GH;
+    ticks += `<div class="tick" style="bottom:${y}px"><div class="tlab">${v%1===0?v:fmt1(v)}</div></div>`;
+  }
+  let gridlines = '';
+  for(let v=0; v<=scale.max+0.001; v+=scale.step){
+    const y = (v/scale.max)*GH;
+    gridlines += `<div class="gl ${v===0?'zero':''}" style="bottom:${y}px"></div>`;
+  }
+  let gauges = '';
+  // keep original geographic order for the row, but mark leader + show rank
+  data.forEach(d=>{
+    const pct = scale.max>0 ? Math.min(100,(d.total7/scale.max)*100) : 0;
+    const isLeader = d.rank===1 && !dry;
+    gauges += `
+      <div class="gauge ${isLeader?'leader':''}" style="--team:${d.team};--water:${d.water}"
+           aria-label="${d.surname}, ${d.suburb}: ${fmt1(d.total7)} millimetres over seven days, ranked ${d.rank} of ${data.length}">
+        <div class="crest">${d.crest}</div>
+        <div class="cyl-area">
+          <div class="cyl"><div class="water" data-pct="${pct}"></div></div>
+        </div>
+        <div class="read">${fmt1(d.total7)}<span class="mm"> mm</span></div>
+        <div class="club">${d.surname}</div>
+        <div class="place">${d.suburb}</div>
+        <div class="pos">${isLeader?'▲ Leader':ORD[d.rank-1]}</div>
+      </div>`;
+  });
+  document.getElementById('field').innerHTML = `
+    <div class="axis" style="--gh:${GH}px">${ticks}</div>
+    <div class="gauges" style="--gh:${GH}px">
+      <div class="gridlines" style="--gh:${GH}px">${gridlines}</div>
+      ${gauges}
+    </div>`;
+  // animate fill next frame
+  requestAnimationFrame(()=> requestAnimationFrame(()=>{
+    document.querySelectorAll('#field .water').forEach(w=>{ w.style.height = w.dataset.pct + '%'; });
+  }));
+
+  // ----- honours -----
+  const wettest = ranked[0];
+  const warmest = [...data].sort((a,b)=>b.temp-a.temp)[0];
+  const coldest = [...data].sort((a,b)=>a.temp-b.temp)[0];
+  const windiest= [...data].sort((a,b)=>b.gust-a.gust)[0];
+  const tag = (sw)=>`<span class="swatch" style="background:${sw}"></span>`;
+  document.getElementById('honours').innerHTML = `
+    ${honour('rain','Wettest week', wettest, tag(wettest.team)+wettest.suburb, fmt1(wettest.total7)+'mm')}
+    ${honour('sun','Warmest now', warmest, tag(warmest.team)+warmest.suburb, Math.round(warmest.temp)+'°')}
+    ${honour('snow','Coldest now', coldest, tag(coldest.team)+coldest.suburb, Math.round(coldest.temp)+'°')}
+    ${honour('storm','Windiest now', windiest, tag(windiest.team)+windiest.suburb, Math.round(windiest.gust)+'km/h')}
+  `;
+
+  // ----- cards (geographic order) -----
+  let cards = '';
+  data.forEach(d=>{
+    const raining = d.precipNow > 0;
+    const wettestTag = d.surname===wettest.surname && d.suburb===wettest.suburb && !dry ? '<span class="pill">Wettest</span>':'';
+    cards += `
+      <article class="card" style="--team:${d.team}">
+        <div class="bar"></div>
+        <div class="top">
+          <div class="crest">${d.crest}</div>
+          <div>
+            <div class="name">${d.surname}</div>
+            <div class="suburb">${d.suburb}</div>
+          </div>
+          <div class="now">
+            ${icon(d.kind,'wsvg')}
+            <div class="t">${Math.round(d.temp)}<small>°C</small></div>
+          </div>
+        </div>
+        <div class="cond">${d.label}${raining?' · <span class="raining">raining now '+fmt1(d.precipNow)+'mm</span>':''} · feels ${Math.round(d.feels)}°</div>
+        <div class="stats">
+          <div class="stat wide">
+            <div class="k">7‑day catch ${wettestTag}</div>
+            <div class="v">${fmt1(d.total7)}<span class="u">mm</span></div>
+          </div>
+          <div class="stat"><div class="k">Today</div><div class="v">${fmt1(d.today)}<span class="u">mm</span></div></div>
+          <div class="stat"><div class="k">Wet hours / wk</div><div class="v">${Math.round(d.rainHours)}<span class="u">hrs</span></div></div>
+          <div class="stat"><div class="k">Humidity</div><div class="v">${Math.round(d.humidity)}<span class="u">%</span></div></div>
+          <div class="stat"><div class="k">Wind gust</div><div class="v">${Math.round(d.gust)}<span class="u">km/h</span></div></div>
+          <div class="stat"><div class="k">Today's range</div><div class="v">${Math.round(d.tmin)}°<span class="u">–</span>${Math.round(d.tmax)}°</div></div>
+          <div class="stat"><div class="k">Wind</div><div class="v">${Math.round(d.wind)}<span class="u">km/h</span></div></div>
+        </div>
+      </article>`;
+  });
+  document.getElementById('cards').innerHTML = cards;
+}
+
+function honour(ic,label,team,where,val){
+  return `<div class="hon">
+    <div class="ic">${icon(ic)}</div>
+    <div>
+      <div class="hl">${label}</div>
+      <div class="hv">${where}</div>
+    </div>
+    <div class="hn">${val}</div>
+  </div>`;
+}
+
+function setStatus(state, text){
+  const dot = document.getElementById('statusDot');
+  dot.className = 'dot' + (state==='warn'?' warn':'');
+  document.getElementById('statusText').textContent = text;
+}
+
+async function load(){
+  const btn = document.getElementById('refreshBtn');
+  const banner = document.getElementById('livebanner');
+  btn.disabled = true;
+  if(!window.__hasLive){ render(sampleData()); banner.classList.remove('hidden'); }
+  setStatus('warn','Trying live readings…');
+  try{
+    const data = await Promise.all(LOCATIONS.map(fetchOne));
+    render(data);
+    banner.classList.add('hidden');
+    window.__hasLive = true;
+    setStatus('ok','Live · all four gauges reporting');
+    const t = new Date().toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit',timeZone:'Australia/Adelaide'});
+    document.getElementById('updated').textContent = 'Updated '+t+' Adelaide time';
+  }catch(err){
+    if(!window.__hasLive){ render(sampleData()); banner.classList.remove('hidden'); }
+    setStatus('warn','Sample readings · live data is blocked in this preview');
+    document.getElementById('updated').textContent = '';
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+document.getElementById('refreshBtn').addEventListener('click', load);
+load();
+</script>
+</body>
+</html>
